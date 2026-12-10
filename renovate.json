@@ -5,7 +5,29 @@
     "enabledManagers": [
         "tekton",
         "dockerfile",
-        "custom.regex"
+        "custom.regex",
+        "npm"
+    ],
+    "cloneSubmodules": true,
+    "ignorePaths": [
+        "kuadrant-backstage-plugin/**"
+    ],
+    "lockFileMaintenance": {
+        "enabled": true,
+        "schedule": [
+            "* 0-4 * * 1"
+        ]
+    },
+    "packageRules": [
+        {
+            "matchManagers": [
+                "npm"
+            ],
+            "matchUpdateTypes": [
+                "major"
+            ],
+            "enabled": false
+        }
     ],
     "automerge": true,
     "platformAutomerge": false,

@@ -1,7 +1,7 @@
 {
   "name": "kuadrant-plugin-packaging",
   "private": true,
-  "packageManager": "yarn@4.12.0",
+  "packageManager": "yarn@4.19.0",
   "workspaces": [
     "plugins/kuadrant",
     "plugins/kuadrant-backend"
@@ -11,7 +11,7 @@
     "typescript": "^5.9.3"
   },
   "resolutions": {
-    "@yarnpkg/core": "4.9.1",
+    "@yarnpkg/core": "4.9.3",
     "follow-redirects": "^1.16.1",
     "node-forge": "^1.4.4",
     "undici": "^7.30.3",

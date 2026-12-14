@@ -1,7 +1,8 @@
 dynamic-plugins/dist/
 dynamic-plugins/LICENSE
 
-packaging/.yarn/
+packaging/.yarn/*
+!packaging/.yarn/releases/
 
 # Dependencies
 node_modules/

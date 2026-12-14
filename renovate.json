@@ -27,8 +27,19 @@
                 "major"
             ],
             "enabled": false
+        },
+        {
+            "description": "The build uses the yarn in SCRIPT_RUNNER_IMAGE, so bump yarn by hand with it",
+            "matchManagers": [
+                "npm"
+            ],
+            "matchDepTypes": [
+                "packageManager"
+            ],
+            "enabled": false
         }
     ],
+    "useBaseBranchConfig": "merge",
     "automerge": true,
     "platformAutomerge": false,
     "recreateWhen": "always",

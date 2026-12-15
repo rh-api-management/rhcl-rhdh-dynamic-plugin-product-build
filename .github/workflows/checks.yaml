@@ -3,12 +3,16 @@ on:
   push:
     paths:
       - kuadrant-backstage-plugin
+      - packaging/.yarn/releases/**
+      - packaging/.yarnrc
       - packaging/.yarnrc.yml
       - packaging/package.json
       - packaging/yarn.lock
   pull_request:
     paths:
       - kuadrant-backstage-plugin
+      - packaging/.yarn/releases/**
+      - packaging/.yarnrc
       - packaging/.yarnrc.yml
       - packaging/package.json
       - packaging/yarn.lock
@@ -36,6 +40,14 @@ jobs:
             echo "Run 'yarn install' in the packaging/ directory and commit the result."
             exit 1
           fi
+      # mintmaker runs yarn 1 without corepack; packaging/.yarnrc must hand it the release packageManager names
+      - name: Update lockfile as MintMaker does (yarn 1, no Corepack)
+        working-directory: packaging
+        env:
+          YARN_ENABLE_IMMUTABLE_INSTALLS: 'false'
+        run: |
+          npx --yes yarn@1.22.22 install --mode=update-lockfile
+          git diff --exit-code -- .
       - name: Type-check (build smoke)
         working-directory: packaging
         run: yarn tsc
